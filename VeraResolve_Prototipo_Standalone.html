@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraResolve • Protótipo MVP</title>
+  <style>
+:root{
+  --navy:#0e1a2b;
+  --blue:#2563eb;
+  --green:#22c55e;
+  --green-dark:#15803d;
+  --amber:#f59e0b;
+  --slate:#334155;
+  --muted:#64748b;
+  --line:#dbe3ee;
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --danger:#ef4444;
+  --radius:28px;
+  --shadow:0 24px 70px rgba(15,23,42,.12);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(circle at top left,#dcfce7 0,#f5f7fb 34%,#eff6ff 100%);color:var(--navy);min-height:100vh}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:20px clamp(18px,4vw,64px);position:sticky;top:0;background:rgba(245,247,251,.82);backdrop-filter:blur(18px);z-index:5;border-bottom:1px solid rgba(219,227,238,.75)}
+.brand{display:flex;align-items:center;gap:14px}.brand strong{display:block;font-size:1.3rem}.brand span{display:block;color:var(--muted);font-size:.92rem}.logo{width:52px;height:52px;border-radius:18px;background:linear-gradient(135deg,var(--green),var(--blue));display:grid;place-items:center;color:white;font-weight:900;letter-spacing:-1px;box-shadow:0 10px 30px rgba(37,99,235,.25)}
+.mode-switch{display:flex;gap:8px;background:white;padding:8px;border:1px solid var(--line);border-radius:999px;box-shadow:0 10px 40px rgba(15,23,42,.05)}.tab{border:0;background:transparent;color:var(--slate);padding:12px 18px;border-radius:999px;font-weight:800}.tab.active{background:var(--navy);color:white}
+main{padding:44px clamp(18px,4vw,64px) 70px}.view{display:none}.active-view{display:block}.hero-grid{display:grid;grid-template-columns:minmax(280px,1fr) 430px;gap:34px;align-items:center;max-width:1180px;margin:0 auto}.panel{background:rgba(255,255,255,.92);border:1px solid rgba(219,227,238,.9);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(22px,3.5vw,42px)}.eyebrow{display:inline-flex;align-items:center;background:#dcfce7;color:#166534;font-weight:900;border-radius:999px;padding:9px 14px;font-size:.88rem;margin-bottom:18px}.intro-card h1,.provider-layout h1,.pitch-main h1{font-size:clamp(2.2rem,5vw,4.9rem);line-height:.98;margin:0 0 22px;letter-spacing:-.07em}.intro-card p,.provider-layout p,.pitch-main p{font-size:1.25rem;color:var(--slate);line-height:1.55}.trust-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.trust-row span{background:#eef2ff;color:#3730a3;border-radius:999px;padding:10px 14px;font-weight:800}
+.phone{background:#0e1a2b;border-radius:42px;padding:18px;border:8px solid #111827;color:var(--navy);box-shadow:0 34px 90px rgba(15,23,42,.28)}.phone-status{color:#cbd5e1;display:flex;justify-content:space-between;font-size:.85rem;padding:6px 10px 15px}.assistant-card{display:flex;gap:14px;background:#dcfce7;border-radius:26px;padding:18px;margin-bottom:18px}.assistant-avatar{width:56px;height:56px;flex:0 0 56px;border-radius:20px;background:var(--navy);color:white;display:grid;place-items:center;font-weight:900}.assistant-card h2{font-size:1.38rem;margin:0 0 4px}.assistant-card p{margin:0;color:var(--slate);font-size:.95rem}.input-label{display:block;color:white;font-weight:900;margin:12px 0 8px}.search-box{display:flex;gap:8px;background:white;border-radius:20px;padding:8px}.search-box input{min-width:0;flex:1;border:0;background:#f1f5f9;border-radius:15px;padding:16px;font-size:1rem}.search-box button,.primary-wide{border:0;border-radius:16px;background:var(--green);color:white;font-weight:900;padding:0 16px}.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.quick-actions button{border:0;border-radius:18px;background:white;color:var(--navy);font-weight:900;padding:18px}.ai-summary{background:#eff6ff;color:#1e3a8a;border:1px solid #bfdbfe;border-radius:18px;padding:14px;line-height:1.35}.results{display:grid;gap:12px;margin-top:14px}.provider-card{background:white;border:1px solid var(--line);border-radius:22px;padding:16px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}.avatar{width:58px;height:58px;border-radius:20px;background:#dbeafe;display:grid;place-items:center;font-weight:900;color:#1d4ed8}.provider-card h3{margin:0 0 4px}.provider-card p{margin:0;color:var(--muted);font-size:.94rem}.card-actions{grid-column:1/-1;display:flex;gap:8px}.card-actions button,.request-actions button{border:0;border-radius:14px;background:var(--blue);color:white;font-weight:900;padding:12px 14px;flex:1}.card-actions .secondary,.request-actions .secondary{background:#f1f5f9;color:var(--slate)}.badge{display:inline-block;background:#dcfce7;color:#166534;border-radius:999px;padding:5px 9px;font-size:.78rem;font-weight:900;margin-top:8px}
+.provider-layout{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:22px;align-items:start}.steps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}.steps div{background:#f8fafc;border:1px solid var(--line);border-radius:20px;padding:16px}.steps strong{display:inline-grid;width:34px;height:34px;place-items:center;border-radius:12px;background:var(--green);color:white;margin-right:8px}.steps span{font-weight:900}.form-panel h2,.preview-panel h2{margin-top:0}form{display:grid;gap:14px}label{font-weight:900;color:var(--slate)}input,select,textarea{width:100%;margin-top:7px;border:1px solid var(--line);border-radius:16px;padding:14px;background:#f8fafc;color:var(--navy)}textarea{min-height:96px;resize:vertical}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.primary-wide{width:100%;padding:17px;font-size:1.05rem}.provider-card.big{display:block}.provider-card.big .avatar{margin-bottom:12px}.request-card{margin-top:18px;background:#f8fafc;border:1px solid var(--line);border-radius:22px;padding:18px}.tag{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:7px 10px;font-size:.82rem;font-weight:900}.request-card h3{margin:12px 0 8px}.request-card p{color:var(--muted)}.request-actions{display:flex;gap:10px}.pitch-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:22px}.pitch-main{grid-row:span 2}.metric{display:flex;flex-direction:column;gap:16px;min-height:220px}.metric strong{font-size:3.4rem;color:var(--green)}.metric span{font-size:1.25rem;font-weight:900;line-height:1.2}
+@media (max-width:980px){.topbar{align-items:flex-start;flex-direction:column}.mode-switch{width:100%;overflow:auto}.hero-grid,.provider-layout,.pitch-grid{grid-template-columns:1fr}.phone{max-width:430px;margin:auto}.intro-card h1,.provider-layout h1,.pitch-main h1{font-size:2.6rem}.form-grid{grid-template-columns:1fr}}
+@media (max-width:520px){main{padding:24px 12px 44px}.topbar{padding:16px 12px}.tab{padding:11px 14px}.panel{border-radius:22px;padding:22px}.phone{border-radius:30px;padding:12px;border-width:5px}.search-box{flex-direction:column}.search-box button{padding:15px}.quick-actions button{padding:15px}.intro-card p,.provider-layout p,.pitch-main p{font-size:1.08rem}}
+
+</style>
+</head>
+<body>
+  <header class="topbar" aria-label="Cabeçalho principal">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">VR</div>
+      <div>
+        <strong>VeraResolve</strong>
+        <span>Serviços locais em poucos toques</span>
+      </div>
+    </div>
+    <nav class="mode-switch" aria-label="Trocar modo de uso">
+      <button class="tab active" data-target="cliente">Sou cliente</button>
+      <button class="tab" data-target="prestador">Sou prestador</button>
+      <button class="tab" data-target="pitch">Pitch</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="cliente" class="view active-view">
+      <div class="hero-grid">
+        <article class="panel intro-card">
+          <span class="eyebrow">Protótipo estático • sem banco de dados</span>
+          <h1>Explique seu problema. A IA encontra o tipo de prestador certo.</h1>
+          <p>Interface pensada para idosos: texto grande, poucos passos, botões claros e contato direto.</p>
+          <div class="trust-row" aria-label="Diferenciais">
+            <span>Prestadores verificados</span>
+            <span>Opções próximas</span>
+            <span>Ajuda passo a passo</span>
+          </div>
+        </article>
+
+        <article class="phone" aria-label="Simulação da tela do cliente">
+          <div class="phone-status"><span>9:41</span><span>VeraResolve</span></div>
+          <div class="assistant-card">
+            <div class="assistant-avatar">IA</div>
+            <div>
+              <h2>Oi! O que você precisa?</h2>
+              <p>Escreva do seu jeito. Exemplo: “minha pia está vazando”.</p>
+            </div>
+          </div>
+
+          <label class="input-label" for="needInput">Descreva o serviço</label>
+          <div class="search-box">
+            <input id="needInput" type="text" value="vazamento na cozinha" aria-label="Descreva o serviço que precisa" />
+            <button id="aiButton">Encontrar</button>
+          </div>
+
+          <div class="quick-actions" aria-label="Categorias rápidas">
+            <button data-need="tomada queimou">Elétrica</button>
+            <button data-need="vazamento na cozinha">Água</button>
+            <button data-need="limpeza pesada">Limpeza</button>
+            <button data-need="computador lento">Informática</button>
+          </div>
+
+          <div class="ai-summary" id="aiSummary">
+            A IA entendeu: <strong>hidráulica</strong>, urgência média, região central.
+          </div>
+
+          <div id="results" class="results" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="prestador" class="view">
+      <div class="provider-layout">
+        <article class="panel">
+          <span class="eyebrow">Área do prestador</span>
+          <h1>Cadastre seu serviço em etapas simples</h1>
+          <p>Quase outro app: foco em receber pedidos, organizar agenda e construir reputação local.</p>
+          <div class="steps">
+            <div><strong>1</strong><span>Perfil</span></div>
+            <div><strong>2</strong><span>Serviço</span></div>
+            <div><strong>3</strong><span>Verificação</span></div>
+            <div><strong>4</strong><span>Agenda</span></div>
+          </div>
+        </article>
+
+        <article class="panel form-panel">
+          <h2>Cadastro rápido</h2>
+          <form id="providerForm">
+            <label>Nome ou empresa
+              <input name="nome" value="João Hidráulica" />
+            </label>
+            <label>Categoria principal
+              <select name="categoria">
+                <option>Hidráulica</option>
+                <option>Elétrica</option>
+                <option>Limpeza</option>
+                <option>Informática</option>
+                <option>Jardinagem</option>
+              </select>
+            </label>
+            <label>Cidade/região atendida
+              <input name="cidade" value="Veranópolis e região" />
+            </label>
+            <label>Descrição curta
+              <textarea name="descricao">Consertos, vazamentos, troca de torneiras e manutenção residencial.</textarea>
+            </label>
+            <div class="form-grid">
+              <label>Preço base opcional
+                <input name="preco" value="A partir de R$ 80" />
+              </label>
+              <label>Disponibilidade
+                <select name="disponibilidade">
+                  <option>Atende hoje</option>
+                  <option>Esta semana</option>
+                  <option>Somente agendado</option>
+                </select>
+              </label>
+            </div>
+            <button type="submit" class="primary-wide">Gerar prévia do perfil</button>
+          </form>
+        </article>
+
+        <aside class="panel preview-panel" aria-live="polite">
+          <h2>Prévia do perfil</h2>
+          <div class="provider-card big" id="providerPreview"></div>
+          <div class="request-card">
+            <span class="tag">Pedido recebido</span>
+            <h3>Vazamento na pia da cozinha</h3>
+            <p>Cliente no Centro • deseja orçamento antes • hoje à tarde.</p>
+            <div class="request-actions">
+              <button>Aceitar</button>
+              <button class="secondary">Responder depois</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="pitch" class="view">
+      <div class="pitch-grid">
+        <article class="panel pitch-main">
+          <span class="eyebrow">Resumo para apresentação</span>
+          <h1>Marketplace local com IA para serviços do dia a dia</h1>
+          <p>O VeraResolve centraliza prestadores de Veranópolis-RS e região, simplifica pedidos para clientes e cria uma vitrine organizada para prestadores.</p>
+        </article>
+        <article class="panel metric"><strong>1</strong><span>Pedido em linguagem natural</span></article>
+        <article class="panel metric"><strong>2</strong><span>IA classifica e pergunta o mínimo</span></article>
+        <article class="panel metric"><strong>3</strong><span>Prestadores verificados aparecem</span></article>
+        <article class="panel metric"><strong>4</strong><span>Contato rápido por WhatsApp/telefone</span></article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+const tabs = document.querySelectorAll('.tab');
+const views = document.querySelectorAll('.view');
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    views.forEach(v => v.classList.remove('active-view'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.target).classList.add('active-view');
+  });
+});
+
+const providers = {
+  agua: [
+    {nome:'João Hidráulica', nota:'4,9', distancia:'2,1 km', descricao:'Vazamentos, torneiras, pia e caixa d’água.', selo:'Verificado • atende hoje'},
+    {nome:'Casa & Reparos', nota:'4,8', distancia:'3,4 km', descricao:'Pequenos reparos residenciais e orçamento rápido.', selo:'MEI validado'},
+    {nome:'RM Manutenção', nota:'4,7', distancia:'5,2 km', descricao:'Hidráulica e manutenção geral em Veranópolis.', selo:'Resposta rápida'}
+  ],
+  eletrica: [
+    {nome:'Luz Certa Elétrica', nota:'4,9', distancia:'1,8 km', descricao:'Tomadas, disjuntores, chuveiro e instalação.', selo:'Verificado'},
+    {nome:'Eletro Serra', nota:'4,7', distancia:'4,0 km', descricao:'Manutenção elétrica residencial e comercial.', selo:'Atende região'}
+  ],
+  limpeza: [
+    {nome:'Brilho Fácil', nota:'4,9', distancia:'2,6 km', descricao:'Limpeza pesada, pós-obra e diarista.', selo:'Avaliações reais'},
+    {nome:'Dona Ana Limpezas', nota:'4,8', distancia:'3,0 km', descricao:'Diarista e organização residencial.', selo:'Recomendada'}
+  ],
+  informatica: [
+    {nome:'Tech Casa', nota:'4,8', distancia:'1,5 km', descricao:'Notebook lento, Wi-Fi, impressora e formatação.', selo:'Atende idosos'},
+    {nome:'Info Serra', nota:'4,6', distancia:'4,9 km', descricao:'Suporte técnico, instalação e manutenção.', selo:'Verificado'}
+  ]
+};
+
+function classifyNeed(text){
+  const t = text.toLowerCase();
+  if(t.includes('vaz') || t.includes('pia') || t.includes('torneira') || t.includes('água') || t.includes('agua')) return 'agua';
+  if(t.includes('tomada') || t.includes('luz') || t.includes('chuveiro') || t.includes('disjuntor') || t.includes('elétr')) return 'eletrica';
+  if(t.includes('limp') || t.includes('faxina') || t.includes('diar')) return 'limpeza';
+  if(t.includes('computador') || t.includes('notebook') || t.includes('wifi') || t.includes('internet')) return 'informatica';
+  return 'agua';
+}
+
+function categoryLabel(cat){
+  return {agua:'hidráulica', eletrica:'elétrica', limpeza:'limpeza', informatica:'informática'}[cat] || 'serviço local';
+}
+
+function renderResults(){
+  const input = document.getElementById('needInput');
+  const results = document.getElementById('results');
+  const summary = document.getElementById('aiSummary');
+  const cat = classifyNeed(input.value);
+  const list = providers[cat];
+  summary.innerHTML = `A IA entendeu: <strong>${categoryLabel(cat)}</strong>, urgência média, Veranópolis/região. Mostrando opções simples para comparar.`;
+  results.innerHTML = list.map((p, i) => `
+    <article class="provider-card">
+      <div class="avatar">${p.nome.split(' ').map(x=>x[0]).slice(0,2).join('')}</div>
+      <div>
+        <h3>${p.nome}</h3>
+        <p>${p.nota} ★ • ${p.distancia} • ${p.descricao}</p>
+        <span class="badge">${p.selo}</span>
+      </div>
+      <div class="card-actions">
+        <button onclick="alert('Protótipo: aqui abriria WhatsApp ou chamada para ${p.nome}.')">Chamar</button>
+        <button class="secondary" onclick="alert('Protótipo: aqui mostraria avaliações, fotos e histórico.')">Ver perfil</button>
+      </div>
+    </article>
+  `).join('');
+}
+
+document.getElementById('aiButton').addEventListener('click', renderResults);
+document.querySelectorAll('.quick-actions button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.getElementById('needInput').value = btn.dataset.need;
+    renderResults();
+  });
+});
+
+function updateProviderPreview(){
+  const form = document.getElementById('providerForm');
+  const data = Object.fromEntries(new FormData(form).entries());
+  const initials = data.nome.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase();
+  document.getElementById('providerPreview').innerHTML = `
+    <div class="avatar">${initials}</div>
+    <h3>${data.nome}</h3>
+    <p><strong>${data.categoria}</strong> • ${data.cidade}</p>
+    <p>${data.descricao}</p>
+    <span class="badge">${data.disponibilidade}</span>
+    <span class="badge">${data.preco}</span>
+  `;
+}
+
+document.getElementById('providerForm').addEventListener('submit', e => {
+  e.preventDefault();
+  updateProviderPreview();
+});
+document.getElementById('providerForm').addEventListener('input', updateProviderPreview);
+renderResults();
+updateProviderPreview();
+
+</script>
+</body>
+</html>
